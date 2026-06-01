@@ -1,0 +1,60 @@
+<div class="card shadow-sm">
+
+  <div class="card-header">
+    <h4 class="mb-0">
+      Update Leave Status
+    </h4>
+  </div>
+
+  <div class="card-body">
+
+
+<div class="form-group mb-3">
+
+  <label class="form-label">
+    Status
+  </label>
+
+  <select
+    class="form-control"
+    [(ngModel)]="status">
+
+    <option value="Pending">
+      Pending
+    </option>
+
+    <option value="Approved">
+      Approved
+    </option>
+
+    <option value="Rejected">
+      Rejected
+    </option>
+
+  </select>
+
+</div>
+
+<button
+  type="button"
+  class="btn btn-success me-2"
+  (click)="save()">
+
+  <i class="fas fa-save"></i>
+  Update Status
+
+</button>
+
+<button
+  type="button"
+  class="btn btn-secondary"
+  routerLink="/app/leave-requests">
+
+  Cancel
+
+</button>
+
+
+  </div>
+
+</div>
