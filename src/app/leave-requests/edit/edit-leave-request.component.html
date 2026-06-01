@@ -1,0 +1,71 @@
+<form [formGroup]="leaveForm">
+
+  <div class="mb-3">
+    <label>Employee Name</label>
+    <input
+      type="text"
+      class="form-control"
+      formControlName="employeeName">
+  </div>
+
+  <div class="mb-3">
+    <label>Leave Type</label>
+
+    <select
+      class="form-control"
+      formControlName="leaveType">
+
+      <option value="Sick Leave">
+        Sick Leave
+      </option>
+
+      <option value="Casual Leave">
+        Casual Leave
+      </option>
+
+      <option value="Annual Leave">
+        Annual Leave
+      </option>
+
+    </select>
+
+  </div>
+
+  <div class="mb-3">
+    <label>Start Date</label>
+
+    <input
+      type="date"
+      class="form-control"
+      formControlName="startDate">
+  </div>
+
+  <div class="mb-3">
+    <label>End Date</label>
+
+    <input
+      type="date"
+      class="form-control"
+      formControlName="endDate">
+  </div>
+
+  <div class="mb-3">
+    <label>Reason</label>
+
+    <textarea
+      rows="4"
+      class="form-control"
+      formControlName="reason">
+    </textarea>
+  </div>
+
+  <button
+    type="button"
+    class="btn btn-warning"
+    (click)="update()">
+
+    Update
+
+  </button>
+
+</form>

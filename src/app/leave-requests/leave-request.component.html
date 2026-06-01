@@ -1,0 +1,109 @@
+<div class="card shadow-sm">
+
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="mb-0">
+      Leave Requests
+    </h4>
+
+
+<button
+  class="btn btn-primary"
+  (click)="create()">
+  <i class="fas fa-plus"></i>
+  Add Leave
+</button>
+
+
+  </div>
+
+  <div class="card-body">
+
+
+<div class="table-responsive">
+
+  <table class="table table-hover table-bordered align-middle">
+
+    <thead>
+      <tr>
+        <th>Employee</th>
+        <th>Leave Type</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <!-- <th>Total Days</th> -->
+        <th>Status</th>
+        <th width="120">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngIf="!leaves || leaves.length === 0">
+        <td colspan="7" class="text-center">
+          No Leave Requests Found
+        </td>
+      </tr>
+
+      <tr *ngFor="let leave of leaves">
+
+        <td>{{ leave.employeeName }}</td>
+
+        <td>{{ leave.leaveType }}</td>
+
+        <td>{{ leave.startDate | date:'dd-MM-yyyy' }}</td>
+
+        <td>{{ leave.endDate | date:'dd-MM-yyyy' }}</td>
+
+        <!-- <td>{{ leave.totalDays }}</td> -->
+
+        <td>
+
+          <span
+            *ngIf="leave.status === 'Approved'"
+            class="badge bg-success">
+
+            Approved
+
+          </span>
+
+          <span
+            *ngIf="leave.status === 'Rejected'"
+            class="badge bg-danger">
+
+            Rejected
+
+          </span>
+
+          <span
+            *ngIf="leave.status === 'Pending'"
+            class="badge bg-warning text-dark">
+
+            Pending
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <button
+            class="btn btn-warning btn-sm"
+            (click)="edit(leave.id)">
+
+            <i class="fas fa-edit"></i>
+
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+
+  </div>
+
+</div>
